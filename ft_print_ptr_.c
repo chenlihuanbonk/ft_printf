@@ -10,4 +10,21 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "ft_printf.h"
 
+int	ft_putptr(void *ptr)
+{
+	int	length;
+	int	tmp;
+
+	if (!ptr)
+		return (write(1, "(nil)", 5));
+	length = write (1, "0x", 2);
+	if (length == -1)
+		return (-1);
+	tmp = ft_print_hex((unsigned long)ptr, 'x');
+	if (tmp == -1)
+		return (-1);
+	length = length + tmp;
+	return (length);
+}

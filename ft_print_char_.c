@@ -12,12 +12,12 @@
 
 #include "ft_printf.h"
 
-int	ft_putchar_pf (char c)
+int	ft_putchar_pf(char c)
 {
-	write (1, &c, 1);
+	return (write (1, &c, 1));
 }
 
-int ft_putstr_pf (char *str)
+int	ft_putstr_pf(char *str)
 {
 	size_t	i;
 
@@ -26,7 +26,8 @@ int ft_putstr_pf (char *str)
 	i = 0;
 	while (str[i] != '\0')
 	{
-		write (1, str[i], 1);
+		if (write (1, &str[i], 1) == -1)
+			return (-1);
 		i++;
 	}
 	return (i);

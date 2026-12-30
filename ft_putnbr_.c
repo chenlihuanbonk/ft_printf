@@ -16,25 +16,42 @@
 int	ft_putnbr(int n)
 {
 	long	nb;
-	int		answer;
+	int		tmp;
+	int		length;
 
 	nb = n;
-	answer = 0;
+	length = 0;
 	if (nb < 0)
 	{
-		answer = answer + ft_putchar_pf('-');
-		/*
-		int	ft_putchar_pf (char c)
-		{
-			write (1, &c, 1);
-		}
-		*/
+		if (ft_putchar_pf('-') == -1)
+			return (-1);
+		length++;
 		nb = -nb;
 	}
 	if (nb > 9)
-		answer = answer + ft_putnbr(nb / 10);
-	answer = answer + ft_putchar_pf(nb % 10 + '0');
-	return (answer);
+	{
+		tmp = ft_putnbr(nb / 10);
+		if (tmp == -1)
+			return (-1);
+		length = length + tmp;
+	}
+	if (ft_putchar_pf(nb % 10 + '0') == -1)
+		return (-1);
+	return (length + 1);
+}
 
+int	ft_putnbr_u(unsigned int n)
+{
+	int	length;
 
+	length = 0;
+	if (n > 9)
+	{
+		length = ft_putnbr_u(n / 10);
+		if (length == -1)
+			return (-1);
+	}
+	if (ft_putchar_pf(n % 10 + '0') == -1)
+		return (-1);
+	return (length +1);
 }
